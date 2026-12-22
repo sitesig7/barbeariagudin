@@ -276,7 +276,7 @@
       position: relative;
       border-radius: 18px;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 4;
       background: var(--navy);
       border: 2px solid var(--navy-border);
       box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85);
@@ -292,7 +292,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 48%, rgba(12, 25, 44, 0.88) 100%);
+      background: linear-gradient(180deg, transparent 52%, rgba(12, 25, 44, 0.9) 100%);
       pointer-events: none;
     }
 
@@ -300,14 +300,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center;
       display: block;
       animation: kenBurnsCover 16s ease-in-out infinite alternate;
     }
 
     @keyframes kenBurnsCover {
       0% { transform: scale(1) translate3d(0, 0, 0); }
-      100% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1.08) translate3d(-1.2%, -1%, 0); }
     }
 
     .cover-fallback {
@@ -398,7 +398,6 @@
       max-width: 64ch;
     }
 
-    /* Tabela de precificação dos cortes */
     .prices-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -430,8 +429,8 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 18px;
     }
 
     .photo-card {
@@ -462,6 +461,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
       transition: transform 0.55s var(--ease-fluid);
     }
@@ -489,10 +489,21 @@
 
     .photo-caption {
       padding: 12px 14px;
-      background: rgba(12, 25, 44, 0.86);
+      background: rgba(12, 25, 44, 0.88);
       border-top: 1px solid var(--navy-border);
-      font-size: 0.86rem;
-      color: var(--muted);
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-caption span {
+      color: var(--gold);
+      font-family: "Oswald", sans-serif;
+      letter-spacing: 0.04em;
     }
 
     .schedule-wrap {
@@ -849,10 +860,10 @@
 
       <div class="cover-showcase reveal" style="transition-delay: 120ms;">
         <div class="cover-frame">
-          <img src="perfil.jpg" alt="Foto de capa do perfil @_gudinbarbeiro no Instagram" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <img src="1000907749.jpg" alt="Foto de capa do perfil @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="cover-fallback" style="display:none;">
-            <strong style="font-size: 1.25rem; margin-bottom: 6px;">Foto de Capa</strong>
-            <span>Envie <code>perfil.jpg</code> para a pasta do site</span>
+            <strong style="font-size: 1.25rem; margin-bottom: 6px;">Capa GUDIN BARBEIRO</strong>
+            <span>Envie <code>1000907749.jpg</code> para a pasta do site</span>
           </div>
           <div class="cover-badge-bar">
             <span>GUDIN BARBEIRO</span>
@@ -892,45 +903,41 @@
     </section>
 
     <section class="container reveal" id="galeria">
-      <h2 class="sec-title">Trabalhos · @_gudinbarbeiro</h2>
+      <h2 class="sec-title">Cortes em Destaque · @_gudinbarbeiro</h2>
       <p class="sec-sub">
-        5 fotos do perfil <a href="https://www.instagram.com/_gudinbarbeiro/" target="_blank" rel="noopener noreferrer" style="color: var(--gold); font-weight: 700;">@_gudinbarbeiro</a>. Envie os arquivos <code>foto1.jpg</code> a <code>foto5.jpg</code> para a pasta do site.
+        Envie os arquivos <code>1000907751.webp</code>, <code>1000907741.jpg</code>, <code>1000907737.jpg</code> e <code>1000907739.jpg</code> para a mesma pasta do <code>index.html</code>.
       </p>
       <div class="gallery-grid">
         <article class="photo-card reveal" style="transition-delay: 40ms;">
           <div class="photo-box">
-            <img src="foto1.jpg" alt="Corte 1 - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-fallback" style="display:none;">Foto 1<br/>@_gudinbarbeiro</div>
+            <img src="1000907751.webp" alt="Nevou - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-fallback" style="display:none;">Nevou<br/>1000907751.webp</div>
           </div>
-          <div class="photo-caption">Corte #01 · @_gudinbarbeiro</div>
+          <div class="photo-caption">Nevou <span>R$ 100</span></div>
         </article>
-        <article class="photo-card reveal" style="transition-delay: 90ms;">
+
+        <article class="photo-card reveal" style="transition-delay: 100ms;">
           <div class="photo-box">
-            <img src="foto2.jpg" alt="Corte 2 - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-fallback" style="display:none;">Foto 2<br/>@_gudinbarbeiro</div>
+            <img src="1000907741.jpg" alt="Colometria - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-fallback" style="display:none;">Colometria<br/>1000907741.jpg</div>
           </div>
-          <div class="photo-caption">Corte #02 · @_gudinbarbeiro</div>
+          <div class="photo-caption">Colometria <span>R$ 90</span></div>
         </article>
-        <article class="photo-card reveal" style="transition-delay: 140ms;">
+
+        <article class="photo-card reveal" style="transition-delay: 160ms;">
           <div class="photo-box">
-            <img src="foto3.jpg" alt="Corte 3 - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-fallback" style="display:none;">Foto 3<br/>@_gudinbarbeiro</div>
+            <img src="1000907737.jpg" alt="Pigmentação - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-fallback" style="display:none;">Pigmentação<br/>1000907737.jpg</div>
           </div>
-          <div class="photo-caption">Corte #03 · @_gudinbarbeiro</div>
+          <div class="photo-caption">Pigmentação <span>R$ 15</span></div>
         </article>
-        <article class="photo-card reveal" style="transition-delay: 190ms;">
+
+        <article class="photo-card reveal" style="transition-delay: 220ms;">
           <div class="photo-box">
-            <img src="foto4.jpg" alt="Corte 4 - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-fallback" style="display:none;">Foto 4<br/>@_gudinbarbeiro</div>
+            <img src="1000907739.jpg" alt="Reflexo alinhado - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-fallback" style="display:none;">Reflexo alinhado<br/>1000907739.jpg</div>
           </div>
-          <div class="photo-caption">Corte #04 · @_gudinbarbeiro</div>
-        </article>
-        <article class="photo-card reveal" style="transition-delay: 240ms;">
-          <div class="photo-box">
-            <img src="foto5.jpg" alt="Corte 5 - @_gudinbarbeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-fallback" style="display:none;">Foto 5<br/>@_gudinbarbeiro</div>
-          </div>
-          <div class="photo-caption">Corte #05 · @_gudinbarbeiro</div>
+          <div class="photo-caption">Reflexo alinhado <span>R$ 95</span></div>
         </article>
       </div>
     </section>
@@ -974,7 +981,7 @@
             <select id="servicoEscolhido" required>
               <option value="" disabled selected>Selecione um serviço...</option>
               <option value="Nevou|100">Nevou — R$ 100</option>
-              <option value="Reflexo|95">Reflexo — R$ 95</option>
+              <option value="Reflexo alinhado|95">Reflexo alinhado — R$ 95</option>
               <option value="Colometria|90">Colometria — R$ 90</option>
               <option value="Pigmentação|15">Pigmentação — R$ 15</option>
               <option value="Corte disfarçado|30">Corte disfarçado — R$ 30</option>
