@@ -11,10 +11,10 @@
     :root {
       --bg-red: #6e1118;
       --bg-red-deep: #49090e;
-      --bg-red-card: rgba(36, 6, 10, 0.84);
+      --bg-red-card: rgba(36, 6, 10, 0.86);
       --navy: #0c192c;
       --navy-light: #152b4a;
-      --navy-border: rgba(125, 168, 224, 0.32);
+      --navy-border: rgba(125, 168, 224, 0.28);
       --text: #fff8f7;
       --muted: #f2c9c6;
       --gold: #f0b458;
@@ -39,19 +39,20 @@
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
-      background-color: #0b1320;
+      background-color: #090d14;
       overflow-x: hidden;
     }
 
-    /* Bandeira da França de coadjuvante + sombreado escuro para destacar o conteúdo */
+    /* Bandeira da França bem discreta + sombreado escuro forte para reduzir destaque */
     .france-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
+      opacity: 0.14;
       background:
         linear-gradient(90deg, #002395 0% 33.333%, #ffffff 33.333% 66.666%, #ed2939 66.666% 100%);
-      filter: saturate(0.72) contrast(0.92);
+      filter: saturate(0.45) contrast(0.75) blur(1.5px);
     }
 
     .france-shade {
@@ -60,9 +61,9 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 18%, rgba(12, 25, 44, 0.56) 0%, rgba(10, 15, 24, 0.82) 72%),
-        linear-gradient(180deg, rgba(10, 16, 28, 0.68) 0%, rgba(14, 12, 18, 0.78) 55%, rgba(9, 13, 22, 0.86) 100%),
-        inset 0 0 140px rgba(0, 0, 0, 0.65);
+        radial-gradient(circle at 50% 20%, rgba(12, 18, 30, 0.72) 0%, rgba(7, 10, 17, 0.94) 75%),
+        linear-gradient(180deg, rgba(8, 12, 20, 0.84) 0%, rgba(10, 11, 16, 0.9) 55%, rgba(7, 9, 14, 0.95) 100%),
+        inset 0 0 160px rgba(0, 0, 0, 0.82);
     }
 
     .scroll-bar {
@@ -88,8 +89,8 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.25;
+      filter: blur(85px);
+      opacity: 0.18;
     }
 
     .orb-navy {
@@ -104,7 +105,7 @@
     .orb-gold {
       width: 260px;
       height: 260px;
-      background: rgba(240, 180, 88, 0.24);
+      background: rgba(240, 180, 88, 0.22);
       bottom: 12%;
       left: -70px;
       animation: floatOrbB 15s ease-in-out infinite;
@@ -248,12 +249,12 @@
     }
 
     .hero-copy-box {
-      background: rgba(12, 25, 44, 0.78);
+      background: rgba(12, 25, 44, 0.84);
       backdrop-filter: blur(8px);
       border: 1px solid var(--navy-border);
       border-radius: 18px;
       padding: 28px;
-      box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.88);
     }
 
     .tag {
@@ -373,7 +374,7 @@
     }
 
     .hero-side {
-      background: rgba(12, 25, 44, 0.92);
+      background: rgba(12, 25, 44, 0.94);
       border: 1px solid var(--navy-border);
       border-radius: 16px;
       padding: 20px 22px;
@@ -415,12 +416,12 @@
     }
 
     .section-panel {
-      background: rgba(12, 25, 44, 0.82);
+      background: rgba(12, 25, 44, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--navy-border);
       border-radius: 20px;
       padding: 28px;
-      box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.88);
     }
 
     h2.sec-title {
@@ -441,7 +442,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      background: rgba(8, 17, 31, 0.78);
+      background: rgba(8, 17, 31, 0.82);
       border: 1px solid var(--navy-border);
       border-radius: 16px;
       padding: 18px;
@@ -527,7 +528,7 @@
 
     .photo-caption {
       padding: 12px 14px;
-      background: rgba(12, 25, 44, 0.9);
+      background: rgba(12, 25, 44, 0.92);
       border-top: 1px solid var(--navy-border);
       font-size: 0.9rem;
       color: var(--text);
@@ -556,7 +557,7 @@
       overflow-x: auto;
       border-radius: 12px;
       border: 1px solid var(--navy-border);
-      background: rgba(12, 25, 44, 0.85);
+      background: rgba(12, 25, 44, 0.88);
     }
 
     table {
@@ -719,7 +720,7 @@
     }
 
     footer {
-      background: rgba(12, 25, 44, 0.94);
+      background: rgba(12, 25, 44, 0.95);
       border-top: 2px solid var(--navy-border);
       padding: 26px 24px;
       text-align: center;
