@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gudin barbairo | Barbearia &amp; Agendamento</title>
+  <title>GUDIN BARBEIRO | Barbearia &amp; Agendamento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -46,7 +46,6 @@
       overflow-x: hidden;
     }
 
-    /* Barra de rolagem fluida no topo */
     .scroll-bar {
       position: fixed;
       top: 0;
@@ -59,7 +58,6 @@
       transition: width 0.14s linear;
     }
 
-    /* Orbes ambientais em movimento lento ao fundo */
     .ambient-glow {
       position: fixed;
       inset: 0;
@@ -220,7 +218,6 @@
       padding: 52px 24px;
     }
 
-    /* Hero com foto de capa em destaque + animações fluidas */
     .hero {
       padding: 56px 24px 36px;
       max-width: 1180px;
@@ -401,7 +398,36 @@
       max-width: 64ch;
     }
 
-    /* Galeria de 5 fotos do @_gudinbarbeiro */
+    /* Tabela de precificação dos cortes */
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--navy);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(110, 17, 24, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+    }
+
+    .price-item strong {
+      color: var(--gold);
+      font-family: "Oswald", sans-serif;
+      letter-spacing: 0.04em;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
@@ -469,7 +495,6 @@
       color: var(--muted);
     }
 
-    /* Tabela de dias e horários (Terça a Sábado, 7h às 20h) */
     .schedule-wrap {
       background: var(--bg-red-card);
       border: 1px solid var(--navy-border);
@@ -583,7 +608,7 @@
       border-radius: 14px;
       padding: 20px;
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: 1fr 1fr 1.2fr;
       gap: 14px;
       align-items: end;
     }
@@ -631,7 +656,6 @@
       color: var(--danger);
     }
 
-    /* Painel privado exclusivo do barbeiro */
     .barber-private {
       background: var(--navy);
       border: 2px solid var(--navy-border);
@@ -736,7 +760,6 @@
       }
     }
 
-    /* Revelação suave ao rolar a página */
     .reveal {
       opacity: 0;
       transform: translateY(24px) scale(0.99);
@@ -801,7 +824,7 @@
 
   <header id="mainHeader">
     <nav class="nav">
-      <a href="#" class="brand">Gudin <span>barbairo</span></a>
+      <a href="#" class="brand">GUDIN <span>BARBEIRO</span></a>
       <div class="nav-actions">
         <a href="#agendamento" class="btn btn-gold">Agendar horário</a>
         <a href="https://www.instagram.com/_gudinbarbeiro/" target="_blank" rel="noopener noreferrer" class="btn">@_gudinbarbeiro</a>
@@ -814,9 +837,9 @@
     <section class="hero">
       <div class="reveal">
         <span class="tag">Terça a Sábado · 7h às 20h</span>
-        <h1>Gudin <span>barbairo</span></h1>
+        <h1>GUDIN <span>BARBEIRO</span></h1>
         <p>
-          Escolha o dia da semana, o horário entre 7h e 20h, informe o seu nome e envie a notificação do seu agendamento direto para o barbeiro.
+          Escolha o dia da semana, o horário entre 7h e 20h, selecione obrigatoriamente o serviço que vai fazer, informe seu nome e notifique o barbeiro.
         </p>
         <div class="nav-actions">
           <a href="#agendamento" class="btn btn-gold">Escolher dia e horário</a>
@@ -832,7 +855,7 @@
             <span>Envie <code>perfil.jpg</code> para a pasta do site</span>
           </div>
           <div class="cover-badge-bar">
-            <span>Gudin barbairo</span>
+            <span>GUDIN BARBEIRO</span>
             <span>@_gudinbarbeiro</span>
           </div>
         </div>
@@ -843,9 +866,28 @@
             <li><span>Dias de atendimento</span><strong>Terça a Sábado</strong></li>
             <li><span>Horários</span><strong>07:00 às 20:00</strong></li>
             <li><span>Perfil oficial</span><strong>@_gudinbarbeiro</strong></li>
-            <li><span>Confirmação</span><strong>Nome + Notificação</strong></li>
+            <li><span>Confirmação</span><strong>Nome + Serviço</strong></li>
           </ul>
         </aside>
+      </div>
+    </section>
+
+    <section class="container reveal" id="precificacao">
+      <h2 class="sec-title">Precificação dos Cortes</h2>
+      <p class="sec-sub">
+        Tabela oficial de serviços para você escolher o que vai fazer no seu horário agendado.
+      </p>
+      <div class="prices-grid">
+        <div class="price-item"><span>Nevou</span><strong>R$ 100</strong></div>
+        <div class="price-item"><span>Reflexo</span><strong>R$ 95</strong></div>
+        <div class="price-item"><span>Colometria</span><strong>R$ 90</strong></div>
+        <div class="price-item"><span>Pigmentação</span><strong>R$ 15</strong></div>
+        <div class="price-item"><span>Corte disfarçado</span><strong>R$ 30</strong></div>
+        <div class="price-item"><span>Corte 1 pente</span><strong>R$ 25</strong></div>
+        <div class="price-item"><span>Barba disfarçada</span><strong>R$ 20</strong></div>
+        <div class="price-item"><span>Barba simples</span><strong>R$ 15</strong></div>
+        <div class="price-item"><span>Cavanhaque</span><strong>R$ 15</strong></div>
+        <div class="price-item"><span>Sobrancelha</span><strong>R$ 10</strong></div>
       </div>
     </section>
 
@@ -896,7 +938,7 @@
     <section class="container reveal" id="agendamento">
       <h2 class="sec-title">Tabela de Dias e Horários</h2>
       <p class="sec-sub">
-        Selecione um horário de <strong>terça a sábado</strong> (das <strong>7h às 20h</strong>), digite seu nome e confirme para notificar o barbeiro.
+        Selecione um horário de <strong>terça a sábado</strong> (das <strong>7h às 20h</strong>), escolha obrigatoriamente o serviço, digite seu nome e confirme para notificar o barbeiro.
       </p>
 
       <div class="schedule-wrap">
@@ -928,11 +970,19 @@
           </div>
 
           <div class="field">
-            <label for="valorCorte">Serviço / Valor</label>
-            <select id="valorCorte">
-              <option value="35">Corte Simples — R$ 35</option>
-              <option value="45">Corte + Acabamento — R$ 45</option>
-              <option value="60">Corte + Barba — R$ 60</option>
+            <label for="servicoEscolhido">O que vai fazer? (obrigatório)</label>
+            <select id="servicoEscolhido" required>
+              <option value="" disabled selected>Selecione um serviço...</option>
+              <option value="Nevou|100">Nevou — R$ 100</option>
+              <option value="Reflexo|95">Reflexo — R$ 95</option>
+              <option value="Colometria|90">Colometria — R$ 90</option>
+              <option value="Pigmentação|15">Pigmentação — R$ 15</option>
+              <option value="Corte disfarçado|30">Corte disfarçado — R$ 30</option>
+              <option value="Corte 1 pente|25">Corte 1 pente — R$ 25</option>
+              <option value="Barba disfarçada|20">Barba disfarçada — R$ 20</option>
+              <option value="Barba simples|15">Barba simples — R$ 15</option>
+              <option value="Cavanhaque|15">Cavanhaque — R$ 15</option>
+              <option value="Sobrancelha|10">Sobrancelha — R$ 10</option>
             </select>
           </div>
 
@@ -984,7 +1034,7 @@
 
   <footer>
     <p>
-      Gudin barbairo · Terça a Sábado (7h às 20h) ·
+      GUDIN BARBEIRO · Terça a Sábado (7h às 20h) ·
       <a href="https://www.instagram.com/_gudinbarbeiro/" target="_blank" rel="noopener noreferrer">@_gudinbarbeiro</a>
     </p>
   </footer>
@@ -1006,7 +1056,7 @@
       const scheduleBody = document.getElementById("scheduleBody");
       const slotSelecionadoEl = document.getElementById("slotSelecionado");
       const nomeClienteEl = document.getElementById("nomeCliente");
-      const valorCorteEl = document.getElementById("valorCorte");
+      const servicoEscolhidoEl = document.getElementById("servicoEscolhido");
       const bookingForm = document.getElementById("bookingForm");
       const bookingFeedback = document.getElementById("bookingFeedback");
 
@@ -1146,7 +1196,7 @@
           .map(
             (item) => `
               <div class="log-row">
-                <span><strong>${item.cliente}</strong> · ${item.chaveSlot}</span>
+                <span><strong>${item.cliente}</strong> · ${item.servico || "Serviço"} · ${item.chaveSlot}</span>
                 <span style="color: var(--gold); font-weight: 700;">${formatarMoeda(item.valor)}</span>
               </div>
             `
@@ -1167,7 +1217,7 @@
       bookingForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const nome = (nomeClienteEl.value || "").trim();
-        const valor = Number(valorCorteEl.value || 0);
+        const rawServico = (servicoEscolhidoEl.value || "").trim();
 
         if (!selectedSlot) {
           bookingFeedback.textContent = "Selecione um dia e horário na tabela antes de confirmar.";
@@ -1181,6 +1231,16 @@
           nomeClienteEl.focus();
           return;
         }
+
+        if (!rawServico || !rawServico.includes("|")) {
+          bookingFeedback.textContent = "Escolha obrigatoriamente o serviço que você vai fazer.";
+          bookingFeedback.classList.add("err");
+          servicoEscolhidoEl.focus();
+          return;
+        }
+
+        const [nomeServico, valorStr] = rawServico.split("|");
+        const valor = Number(valorStr || 0);
 
         const agendamentos = carregarAgendamentos();
         const mesAtual = getMesAtualChave();
@@ -1197,6 +1257,7 @@
           mes: mesAtual,
           chaveSlot: selectedSlot,
           cliente: nome,
+          servico: nomeServico,
           valor: valor,
           criadoEm: new Date().toISOString()
         };
@@ -1205,8 +1266,9 @@
         salvarAgendamentos(agendamentos);
 
         const textoNotificacao = [
-          "💈 *NOVO AGENDAMENTO — Gudin barbairo*",
+          "💈 *NOVO AGENDAMENTO — GUDIN BARBEIRO*",
           `Cliente: ${nome}`,
+          `Serviço: ${nomeServico}`,
           `Horário: ${selectedSlot}`,
           `Valor: ${formatarMoeda(valor)}`
         ].join("\n");
@@ -1214,12 +1276,13 @@
         const numeroLimpo = WHATSAPP_BARBEIRO.replace(/\D/g, "");
         const url = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(textoNotificacao)}`;
         window.open(url, "_blank", "noopener,noreferrer");
-        bookingFeedback.textContent = `Agendado para ${nome} (${selectedSlot}) e notificação enviada ao barbeiro!`;
+        bookingFeedback.textContent = `Agendado para ${nome} (${nomeServico} · ${selectedSlot}) e notificação enviada ao barbeiro!`;
 
         bookingFeedback.classList.remove("err");
         selectedSlot = null;
         slotSelecionadoEl.value = "";
         nomeClienteEl.value = "";
+        servicoEscolhidoEl.selectedIndex = 0;
 
         renderTabela();
         renderPainelBarbeiro();
