@@ -43,7 +43,6 @@
       overflow-x: hidden;
     }
 
-    /* Bandeira da França bem discreta no fundo */
     .france-bg {
       position: fixed;
       inset: 0;
@@ -55,7 +54,6 @@
       filter: saturate(0.42) contrast(0.74) blur(1.5px);
     }
 
-    /* Manchas leves de tinta preta nas bordas + sombreado escuro de coadjuvante */
     .france-shade {
       position: fixed;
       inset: 0;
@@ -237,6 +235,23 @@
       background: #ffc872;
       border-color: #ffc872;
       box-shadow: 0 12px 26px -8px rgba(240, 180, 88, 0.8);
+    }
+
+    .btn-ok {
+      background: #14533d;
+      color: #e9fff7;
+      border-color: var(--ok);
+    }
+
+    .btn-ok:hover {
+      background: #1b6d50;
+      border-color: #79f0c4;
+    }
+
+    .btn-ghost {
+      background: rgba(8, 17, 31, 0.8);
+      color: var(--muted);
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
     .container {
@@ -700,6 +715,32 @@
       box-shadow: 0 0 0 3px rgba(240, 180, 88, 0.18);
     }
 
+    .pending-box {
+      grid-column: 1 / -1;
+      display: none;
+      background: rgba(8, 17, 31, 0.92);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      gap: 12px;
+      flex-direction: column;
+    }
+
+    .pending-box.active {
+      display: flex;
+    }
+
+    .pending-box p {
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .pending-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .feedback {
       grid-column: 1 / -1;
       font-size: 0.9rem;
@@ -793,7 +834,7 @@
         <span class="tag">Terça a Sábado · 7h às 20h</span>
         <h1>GUDIN <span>BARBEIRO</span></h1>
         <p>
-          Escolha o dia da semana, o horário entre 7h e 20h, selecione obrigatoriamente o serviço que vai fazer, informe seu nome e notifique o barbeiro.
+          Escolha o dia da semana, o horário entre 7h e 20h, selecione obrigatoriamente o serviço que vai fazer, informe seu nome e envie no WhatsApp. O horário só fica ocupado após o envio e o resumo mensal só vai no último dia do mês.
         </p>
         <div class="nav-actions">
           <a href="#agendamento" class="btn btn-gold">Escolher dia e horário</a>
@@ -819,8 +860,8 @@
           <ul>
             <li><span>Dias de atendimento</span><strong>Terça a Sábado</strong></li>
             <li><span>Horários</span><strong>07:00 às 20:00</strong></li>
-            <li><span>Perfil oficial</span><strong>@_gudinbarbeiro</strong></li>
-            <li><span>Confirmação</span><strong>Nome + Serviço</strong></li>
+            <li><span>Resumo mensal</span><strong>Só no último dia</strong></li>
+            <li><span>Ocupação</span><strong>Só após envio</strong></li>
           </ul>
         </aside>
       </div>
@@ -893,7 +934,7 @@
       <div class="section-panel">
         <h2 class="sec-title">Tabela de Dias e Horários</h2>
         <p class="sec-sub">
-          Selecione um horário de <strong>terça a sábado</strong> (das <strong>7h às 20h</strong>), escolha obrigatoriamente o serviço, digite seu nome e confirme para notificar o barbeiro.
+          Selecione um horário de <strong>terça a sábado</strong> (das <strong>7h às 20h</strong>), escolha obrigatoriamente o serviço, digite seu nome e envie no WhatsApp. Se você não enviar a mensagem, o horário continua livre.
         </p>
 
         <div class="schedule-wrap">
@@ -941,10 +982,19 @@
               </select>
             </div>
 
+            <div class="pending-box" id="pendingBox" role="region" aria-live="polite">
+              <p id="pendingText"></p>
+              <div class="pending-actions">
+                <button type="button" class="btn btn-ok" id="confirmSentBtn">Já enviei a mensagem (ocupar horário)</button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="reopenWaBtn">Abrir WhatsApp novamente</a>
+                <button type="button" class="btn btn-ghost" id="cancelPendingBtn">Não enviei / liberar horário</button>
+              </div>
+            </div>
+
             <div class="feedback" id="bookingFeedback" role="status" aria-live="polite"></div>
 
             <div style="grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-gold">Confirmar e notificar barbeiro</button>
+              <button type="submit" class="btn btn-gold">Enviar mensagem ao barbeiro</button>
             </div>
           </form>
         </div>
@@ -963,6 +1013,7 @@
     (function () {
       const WHATSAPP_BARBEIRO = "5522992904024";
       const STORAGE_KEY = "gudin_barbairo_agendamentos_v1";
+      const FECHAMENTO_KEY = "gudin_barbeiro_fechamentos_enviados_v1";
 
       const DIAS = ["Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
       const HORAS = [];
@@ -978,8 +1029,14 @@
       const servicoEscolhidoEl = document.getElementById("servicoEscolhido");
       const bookingForm = document.getElementById("bookingForm");
       const bookingFeedback = document.getElementById("bookingFeedback");
+      const pendingBox = document.getElementById("pendingBox");
+      const pendingText = document.getElementById("pendingText");
+      const confirmSentBtn = document.getElementById("confirmSentBtn");
+      const reopenWaBtn = document.getElementById("reopenWaBtn");
+      const cancelPendingBtn = document.getElementById("cancelPendingBtn");
 
       let selectedSlot = null;
+      let pendingBooking = null;
 
       function updateScrollEffects() {
         const y = window.scrollY || window.pageYOffset || 0;
@@ -1015,6 +1072,13 @@
         return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
       }
 
+      function isUltimoDiaDoMes(date = new Date()) {
+        const ano = date.getFullYear();
+        const mes = date.getMonth();
+        const ultimoDia = new Date(ano, mes + 1, 0).getDate();
+        return date.getDate() === ultimoDia;
+      }
+
       function carregarAgendamentos() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1028,11 +1092,40 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
       }
 
+      function carregarFechamentosEnviados() {
+        try {
+          const raw = localStorage.getItem(FECHAMENTO_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function marcarFechamentoEnviado(mes) {
+        const mapa = carregarFechamentosEnviados();
+        mapa[mes] = new Date().toISOString();
+        localStorage.setItem(FECHAMENTO_KEY, JSON.stringify(mapa));
+      }
+
       function formatarMoeda(valor) {
         return Number(valor || 0).toLocaleString("pt-BR", {
           style: "currency",
           currency: "BRL"
         });
+      }
+
+      function atualizarCaixaPendente() {
+        if (!pendingBooking) {
+          pendingBox.classList.remove("active");
+          pendingText.textContent = "";
+          reopenWaBtn.href = "#";
+          return;
+        }
+        pendingBox.classList.add("active");
+        pendingText.textContent =
+          `Envio pendente para ${pendingBooking.cliente} (${pendingBooking.servico} · ${pendingBooking.chaveSlot}). ` +
+          `O horário ainda está LIVRE na tabela. Só clique em "Já enviei a mensagem" se você realmente enviou no WhatsApp.`;
+        reopenWaBtn.href = pendingBooking.url;
       }
 
       function renderTabela() {
@@ -1077,13 +1170,69 @@
         renderTabela();
       });
 
+      confirmSentBtn.addEventListener("click", () => {
+        if (!pendingBooking) return;
+
+        const agendamentos = carregarAgendamentos();
+        const mesAtual = getMesAtualChave();
+
+        if (agendamentos.some((a) => a.mes === mesAtual && a.chaveSlot === pendingBooking.chaveSlot)) {
+          pendingBooking = null;
+          atualizarCaixaPendente();
+          bookingFeedback.textContent = "Esse horário já foi ocupado por outro agendamento.";
+          bookingFeedback.classList.add("err");
+          renderTabela();
+          return;
+        }
+
+        agendamentos.push({
+          id: Date.now(),
+          mes: mesAtual,
+          chaveSlot: pendingBooking.chaveSlot,
+          cliente: pendingBooking.cliente,
+          servico: pendingBooking.servico,
+          valor: pendingBooking.valor,
+          criadoEm: new Date().toISOString()
+        });
+        salvarAgendamentos(agendamentos);
+
+        if (pendingBooking.incluiFechamentoMensal) {
+          marcarFechamentoEnviado(mesAtual);
+        }
+
+        const confirmado = pendingBooking;
+        pendingBooking = null;
+        atualizarCaixaPendente();
+
+        selectedSlot = null;
+        slotSelecionadoEl.value = "";
+        nomeClienteEl.value = "";
+        servicoEscolhidoEl.selectedIndex = 0;
+
+        bookingFeedback.classList.remove("err");
+        bookingFeedback.textContent = confirmado.incluiFechamentoMensal
+          ? `Horário ${confirmado.chaveSlot} marcado como OCUPADO e fechamento mensal registrado.`
+          : `Horário ${confirmado.chaveSlot} marcado como OCUPADO para ${confirmado.cliente} (${confirmado.servico}).`;
+        renderTabela();
+      });
+
+      cancelPendingBtn.addEventListener("click", () => {
+        if (!pendingBooking) return;
+        const liberado = pendingBooking.chaveSlot;
+        pendingBooking = null;
+        atualizarCaixaPendente();
+        bookingFeedback.classList.remove("err");
+        bookingFeedback.textContent = `Envio cancelado: o horário ${liberado} continua LIVRE.`;
+        renderTabela();
+      });
+
       bookingForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const nome = (nomeClienteEl.value || "").trim();
         const rawServico = (servicoEscolhidoEl.value || "").trim();
 
         if (!selectedSlot) {
-          bookingFeedback.textContent = "Selecione um dia e horário na tabela antes de confirmar.";
+          bookingFeedback.textContent = "Selecione um dia e horário na tabela antes de enviar.";
           bookingFeedback.classList.add("err");
           return;
         }
@@ -1109,52 +1258,56 @@
         const mesAtual = getMesAtualChave();
 
         if (agendamentos.some((a) => a.mes === mesAtual && a.chaveSlot === selectedSlot)) {
-          bookingFeedback.textContent = "Esse horário acabou de ser reservado. Escolha outro.";
+          bookingFeedback.textContent = "Esse horário já está ocupado. Escolha outro.";
           bookingFeedback.classList.add("err");
           renderTabela();
           return;
         }
 
-        const novoRegistro = {
-          id: Date.now(),
-          mes: mesAtual,
-          chaveSlot: selectedSlot,
-          cliente: nome,
-          servico: nomeServico,
-          valor: valor,
-          criadoEm: new Date().toISOString()
-        };
-
-        agendamentos.push(novoRegistro);
-        salvarAgendamentos(agendamentos);
-
-        const doMes = agendamentos.filter((a) => a.mes === mesAtual);
-        const totalCortesMes = doMes.length;
-        const totalDinheiroMes = doMes.reduce((acc, item) => acc + Number(item.valor || 0), 0);
-
-        const textoNotificacao = [
+        const linhasMensagem = [
           "💈 *NOVO AGENDAMENTO — GUDIN BARBEIRO*",
           `Cliente: ${nome}`,
           `Serviço: ${nomeServico}`,
           `Horário: ${selectedSlot}`,
-          `Valor: ${formatarMoeda(valor)}`,
-          "",
-          `📊 *Resumo do mês (${mesAtual})*`,
-          `Cortes no mês: ${totalCortesMes}`,
-          `Total acumulado no mês: ${formatarMoeda(totalDinheiroMes)}`
-        ].join("\n");
+          `Valor: ${formatarMoeda(valor)}`
+        ];
+
+        const fechamentosEnviados = carregarFechamentosEnviados();
+        const deveEnviarFechamento = isUltimoDiaDoMes() && !fechamentosEnviados[mesAtual];
+
+        if (deveEnviarFechamento) {
+          const doMesAtual = agendamentos.filter((a) => a.mes === mesAtual);
+          const totalCortesPrevisto = doMesAtual.length + 1;
+          const totalDinheiroPrevisto =
+            doMesAtual.reduce((acc, item) => acc + Number(item.valor || 0), 0) + valor;
+
+          linhasMensagem.push(
+            "",
+            `📊 *Fechamento mensal (${mesAtual})*`,
+            `Cortes no mês: ${totalCortesPrevisto}`,
+            `Total acumulado no mês: ${formatarMoeda(totalDinheiroPrevisto)}`
+          );
+        }
 
         const numeroLimpo = WHATSAPP_BARBEIRO.replace(/\D/g, "");
-        const url = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(textoNotificacao)}`;
-        window.open(url, "_blank", "noopener,noreferrer");
-        bookingFeedback.textContent = `Agendado para ${nome} (${nomeServico} · ${selectedSlot}) e notificação enviada ao barbeiro!`;
+        const url = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(linhasMensagem.join("\n"))}`;
+
+        pendingBooking = {
+          chaveSlot: selectedSlot,
+          cliente: nome,
+          servico: nomeServico,
+          valor: valor,
+          url: url,
+          incluiFechamentoMensal: deveEnviarFechamento
+        };
+        atualizarCaixaPendente();
 
         bookingFeedback.classList.remove("err");
-        selectedSlot = null;
-        slotSelecionadoEl.value = "";
-        nomeClienteEl.value = "";
-        servicoEscolhidoEl.selectedIndex = 0;
+        bookingFeedback.textContent = deveEnviarFechamento
+          ? "Último dia do mês: WhatsApp aberto com o agendamento + fechamento mensal. Confirme após enviar."
+          : "WhatsApp aberto com os dados do corte. O horário só será ocupado após você confirmar o envio.";
 
+        window.open(url, "_blank", "noopener,noreferrer");
         renderTabela();
       });
 
