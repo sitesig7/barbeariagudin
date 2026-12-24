@@ -834,7 +834,7 @@
         <span class="tag">Terça a Sábado · 7h às 20h</span>
         <h1>GUDIN <span>BARBEIRO</span></h1>
         <p>
-          Escolha o dia da semana, o horário entre 7h e 20h, selecione obrigatoriamente o serviço que vai fazer, informe seu nome e envie no WhatsApp. O horário só fica ocupado após o envio e o resumo mensal só vai no último dia do mês.
+          Escolha o dia da semana, o horário entre 7h e 20h, selecione obrigatoriamente o serviço que vai fazer, informe seu nome e envie no WhatsApp. A tabela zera todo sábado após as 20h e o horário só fica ocupado após o envio.
         </p>
         <div class="nav-actions">
           <a href="#agendamento" class="btn btn-gold">Escolher dia e horário</a>
@@ -860,7 +860,7 @@
           <ul>
             <li><span>Dias de atendimento</span><strong>Terça a Sábado</strong></li>
             <li><span>Horários</span><strong>07:00 às 20:00</strong></li>
-            <li><span>Resumo mensal</span><strong>Só no último dia</strong></li>
+            <li><span>Ciclo da tabela</span><strong>Zera sáb. 20h</strong></li>
             <li><span>Ocupação</span><strong>Só após envio</strong></li>
           </ul>
         </aside>
@@ -934,7 +934,7 @@
       <div class="section-panel">
         <h2 class="sec-title">Tabela de Dias e Horários</h2>
         <p class="sec-sub">
-          Selecione um horário de <strong>terça a sábado</strong> (das <strong>7h às 20h</strong>), escolha obrigatoriamente o serviço, digite seu nome e envie no WhatsApp. Se você não enviar a mensagem, o horário continua livre.
+          Selecione um horário de <strong>terça a sábado</strong> (das <strong>7h às 20h</strong>), escolha obrigatoriamente o serviço, digite seu nome e envie no WhatsApp. A tabela zera automaticamente todo sábado após as 20h.
         </p>
 
         <div class="schedule-wrap">
@@ -1012,7 +1012,8 @@
   <script>
     (function () {
       const WHATSAPP_BARBEIRO = "5522992904024";
-      const STORAGE_KEY = "gudin_barbairo_agendamentos_v1";
+      const LEGACY_STORAGE_KEY = "gudin_barbairo_agendamentos_v1";
+      const STORAGE_KEY = "gudin_barbairo_agendamentos_v2";
       const FECHAMENTO_KEY = "gudin_barbeiro_fechamentos_enviados_v1";
 
       const DIAS = ["Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
@@ -1067,9 +1068,24 @@
         revealEls.forEach((el) => el.classList.add("visible"));
       }
 
-      function getMesAtualChave() {
-        const now = new Date();
-        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      function getMesAtualChave(date = new Date()) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+      }
+
+      // Ciclo semanal que vira todo sábado às 20:00 (00:00 de domingo pertence ao ciclo que começou no sábado às 20h)
+      function getCicloSemanalChave(date = new Date()) {
+        const d = new Date(date.getTime());
+        const diaSemana = d.getDay(); // 0=Dom ... 6=Sab
+        const horas = d.getHours();
+        const minutos = d.getMinutes();
+
+        const diasDesdeSabado20h =
+          diaSemana === 6
+            ? (horas > 20 || (horas === 20 && minutos > 0) ? 0 : 7)
+            : diaSemana + 1;
+
+        const inicioCiclo = new Date(d.getFullYear(), d.getMonth(), d.getDate() - diasDesdeSabado20h, 20, 0, 0, 0);
+        return `${inicioCiclo.getFullYear()}-${String(inicioCiclo.getMonth() + 1).padStart(2, "0")}-${String(inicioCiclo.getDate()).padStart(2, "0")}-20h`;
       }
 
       function isUltimoDiaDoMes(date = new Date()) {
@@ -1079,10 +1095,23 @@
         return date.getDate() === ultimoDia;
       }
 
+      function limparEsquemaAntigo() {
+        try {
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        } catch {}
+      }
+
       function carregarAgendamentos() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : [];
+          const lista = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(lista)) return [];
+          const cicloAtual = getCicloSemanalChave();
+          const filtrados = lista.filter((a) => a && a.ciclo === cicloAtual);
+          if (filtrados.length !== lista.length) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(filtrados));
+          }
+          return filtrados;
         } catch {
           return [];
         }
@@ -1130,9 +1159,9 @@
 
       function renderTabela() {
         const agendamentos = carregarAgendamentos();
-        const mesAtual = getMesAtualChave();
+        const cicloAtual = getCicloSemanalChave();
         const ocupados = new Set(
-          agendamentos.filter((a) => a.mes === mesAtual).map((a) => a.chaveSlot)
+          agendamentos.filter((a) => a.ciclo === cicloAtual).map((a) => a.chaveSlot)
         );
 
         scheduleBody.innerHTML = HORAS.map((hora) => {
@@ -1174,9 +1203,10 @@
         if (!pendingBooking) return;
 
         const agendamentos = carregarAgendamentos();
+        const cicloAtual = getCicloSemanalChave();
         const mesAtual = getMesAtualChave();
 
-        if (agendamentos.some((a) => a.mes === mesAtual && a.chaveSlot === pendingBooking.chaveSlot)) {
+        if (agendamentos.some((a) => a.ciclo === cicloAtual && a.chaveSlot === pendingBooking.chaveSlot)) {
           pendingBooking = null;
           atualizarCaixaPendente();
           bookingFeedback.textContent = "Esse horário já foi ocupado por outro agendamento.";
@@ -1187,6 +1217,7 @@
 
         agendamentos.push({
           id: Date.now(),
+          ciclo: cicloAtual,
           mes: mesAtual,
           chaveSlot: pendingBooking.chaveSlot,
           cliente: pendingBooking.cliente,
@@ -1255,9 +1286,10 @@
         const valor = Number(valorStr || 0);
 
         const agendamentos = carregarAgendamentos();
+        const cicloAtual = getCicloSemanalChave();
         const mesAtual = getMesAtualChave();
 
-        if (agendamentos.some((a) => a.mes === mesAtual && a.chaveSlot === selectedSlot)) {
+        if (agendamentos.some((a) => a.ciclo === cicloAtual && a.chaveSlot === selectedSlot)) {
           bookingFeedback.textContent = "Esse horário já está ocupado. Escolha outro.";
           bookingFeedback.classList.add("err");
           renderTabela();
@@ -1311,6 +1343,7 @@
         renderTabela();
       });
 
+      limparEsquemaAntigo();
       renderTabela();
     })();
   </script>
